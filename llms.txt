@@ -1,6 +1,6 @@
-# LootLens
+# UnitLens
 
-LootLens is a free, mobile-first webapp that exposes retail marketing gimmicks and tells shoppers the best price per unit. Zero-dependency vanilla JavaScript, no build step, no login required.
+UnitLens is a free, mobile-first webapp that exposes retail marketing gimmicks and tells shoppers the best price per unit. Zero-dependency vanilla JavaScript, no build step, no login required.
 
 ## What it does
 - Compare grocery pack sizes and find the real best deal per gram/ml/piece
@@ -16,12 +16,12 @@ LootLens is a free, mobile-first webapp that exposes retail marketing gimmicks a
 - Ad-supported to stay free
 
 ## Pages
-- [Compare Prices](https://lootlens.antideploy.com/) — Main tool, add 2-8 packs and compare
-- [Claim Check Guide](https://lootlens.antideploy.com/guide-claim-check.html) — How to verify discount labels
-- [Extra Free Guide](https://lootlens.antideploy.com/guide-extra-free.html) — Decode "extra free" offers
-- [Shrinkflation Guide](https://lootlens.antideploy.com/guide-shrinkflation.html) — Detect hidden price hikes
-- [Bundle Trap Guide](https://lootlens.antideploy.com/guide-bundle-trap.html) — Check combo deals
-- [Privacy Policy](https://lootlens.antideploy.com/privacy.html) — How ads affect your data
+- [Compare Prices](https://unitlens.vercel.app/) — Main tool, add 2-8 packs and compare
+- [Claim Check Guide](https://unitlens.vercel.app/guide-claim-check.html) — How to verify discount labels
+- [Extra Free Guide](https://unitlens.vercel.app/guide-extra-free.html) — Decode "extra free" offers
+- [Shrinkflation Guide](https://unitlens.vercel.app/guide-shrinkflation.html) — Detect hidden price hikes
+- [Bundle Trap Guide](https://unitlens.vercel.app/guide-bundle-trap.html) — Check combo deals
+- [Privacy Policy](https://unitlens.vercel.app/privacy.html) — How ads affect your data
 
 ## Contact
-Open an issue at https://github.com/UnfilteredAnshul/LootLens/issues
+Open an issue at https://github.com/UnfilteredAnshul/UnitLens/issues

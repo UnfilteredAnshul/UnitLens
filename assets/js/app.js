@@ -21,7 +21,7 @@ import {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-const STORE_KEY = 'lootlens:v1';
+const STORE_KEY = 'unitlens:v1';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const state = {
@@ -56,7 +56,7 @@ function load() {
   if (loadTried) return;
   loadTried = true;
   try {
-    const savedCurrency = localStorage.getItem('lootlens:currency');
+    const savedCurrency = localStorage.getItem('unitlens:currency');
     if (savedCurrency) setCurrency(savedCurrency);
   } catch {}
   // URL view (?view=scan or #scan) wins over stored state, even on first visit
@@ -367,7 +367,7 @@ function renderVerdicts(verdicts, byId) {
 async function shareText(text, title) {
   try {
     if (navigator.share) {
-      await navigator.share({ title: title || 'LootLens result', text });
+      await navigator.share({ title: title || 'UnitLens result', text });
       return;
     }
     throw new Error('no-share');
@@ -399,9 +399,9 @@ async function shareResult() {
     ),
     '',
     `Choosing right saves ~${formatCurrency(worst.price - best.ppu * worst.baseQty)} per worst-size pack.`,
-    `Compare yours free at lootlens.antideploy.com`,
+    `Compare yours free at unitlens.vercel.app`,
   ];
-  await shareText(lines.join('\n'), 'LootLens comparison result');
+  await shareText(lines.join('\n'), 'UnitLens comparison result');
 }
 
 function showShare(id, text) {
@@ -451,13 +451,13 @@ bindScanTool(['claimOriginal', 'claimSale', 'claimPct'], () => {
   let text;
   if (v.status === 'honest') {
     out(el, toolCard('tv-good', `${v.actual.toFixed(1)}% real`, 'The tag matches the math. Rare and beautiful.'));
-    text = `Claim Check: ${v.actual.toFixed(1)}% real discount — the tag is honest.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Claim Check: ${v.actual.toFixed(1)}% real discount — the tag is honest.\nCompare yours free at unitlens.vercel.app`;
   } else if (v.status === 'inflated') {
     out(el, toolCard('tv-bad', `${v.actual.toFixed(1)}% real`, `Tag shouts ${v.claimed}% off. It is overstated by ${v.delta.toFixed(1)} points.`));
-    text = `Claim Check: Tag claims ${v.claimed}% off but real discount is only ${v.actual.toFixed(1)}% — inflated by ${v.delta.toFixed(1)} points!\nCompare yours free at lootlens.antideploy.com`;
+    text = `Claim Check: Tag claims ${v.claimed}% off but real discount is only ${v.actual.toFixed(1)}% — inflated by ${v.delta.toFixed(1)} points!\nCompare yours free at unitlens.vercel.app`;
   } else {
     out(el, toolCard('tv-good', `${v.actual.toFixed(1)}% real`, `Better than the ${v.claimed}% they claimed.`));
-    text = `Claim Check: Real discount is ${v.actual.toFixed(1)}% — better than the ${v.claimed}% claimed!\nCompare yours free at lootlens.antideploy.com`;
+    text = `Claim Check: Real discount is ${v.actual.toFixed(1)}% — better than the ${v.claimed}% claimed!\nCompare yours free at unitlens.vercel.app`;
   }
   showShare('shareClaim', text);
 });
@@ -475,7 +475,7 @@ bindScanTool(['efExtra'], () => {
     el,
     toolCard('tv-bad', `${real.toFixed(1)}% off`, `"${e}% extra free" is worth this much as a straight discount — not ${e}% off.`)
   );
-  showShare('shareEf', `Extra Free Check: "${e}% extra free" is actually only ${real.toFixed(1)}% off — not ${e}%!\nCompare yours free at lootlens.antideploy.com`);
+  showShare('shareEf', `Extra Free Check: "${e}% extra free" is actually only ${real.toFixed(1)}% off — not ${e}%!\nCompare yours free at unitlens.vercel.app`);
 });
 
 bindScanTool(['sOldPrice', 'sNewPrice', 'sOldQty', 'sNewQty', 'sOldUnit', 'sNewUnit'], () => {
@@ -503,16 +503,16 @@ bindScanTool(['sOldPrice', 'sNewPrice', 'sOldQty', 'sNewQty', 'sOldUnit', 'sNewU
   let text;
   if (r.verdict === 'shrinkflation' || r.verdict === 'price_hike') {
     out(el, toolCard('tv-bad', `Hidden hike +${r.hiddenHikePct.toFixed(1)}%`, `${sizeLine}. Same shelf, quieter robbery.`));
-    text = `Shrinkflation Check: Hidden price hike of +${r.hiddenHikePct.toFixed(1)}%! Pack shrank ${Math.abs(r.sizeDeltaPct).toFixed(1)}% but you pay ${r.ppuRisePct.toFixed(1)}% more per unit.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Shrinkflation Check: Hidden price hike of +${r.hiddenHikePct.toFixed(1)}%! Pack shrank ${Math.abs(r.sizeDeltaPct).toFixed(1)}% but you pay ${r.ppuRisePct.toFixed(1)}% more per unit.\nCompare yours free at unitlens.vercel.app`;
   } else if (r.verdict === 'worse_value') {
     out(el, toolCard('tv-bad', `+${r.ppuRisePct.toFixed(1)}% per unit`, sizeLine));
-    text = `Shrinkflation Check: Paying ${r.ppuRisePct.toFixed(1)}% more per unit.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Shrinkflation Check: Paying ${r.ppuRisePct.toFixed(1)}% more per unit.\nCompare yours free at unitlens.vercel.app`;
   } else if (r.verdict === 'better_value') {
     out(el, toolCard('tv-good', `${Math.abs(r.ppuRisePct).toFixed(1)}% cheaper`, `${sizeLine}. The new pack wins.`));
-    text = `Shrinkflation Check: New pack is ${Math.abs(r.ppuRisePct).toFixed(1)}% cheaper per unit — good deal!\nCompare yours free at lootlens.antideploy.com`;
+    text = `Shrinkflation Check: New pack is ${Math.abs(r.ppuRisePct).toFixed(1)}% cheaper per unit — good deal!\nCompare yours free at unitlens.vercel.app`;
   } else {
     out(el, toolCard('tv-neutral', 'No meaningful change', sizeLine));
-    text = `Shrinkflation Check: No meaningful change detected.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Shrinkflation Check: No meaningful change detected.\nCompare yours free at unitlens.vercel.app`;
   }
   showShare('shareShrink', text);
 });
@@ -537,13 +537,13 @@ bindScanTool(['bCombo', 'bParts'], () => {
   let text;
   if (b.verdict === 'great') {
     out(el, toolCard('tv-good', `Save ${formatCurrency(b.saving)}`, `${detail}. A genuinely good combo.`));
-    text = `Bundle Check: Save ${formatCurrency(b.saving)} (${b.savingPct.toFixed(1)}%) — genuinely good combo!\nCompare yours free at lootlens.antideploy.com`;
+    text = `Bundle Check: Save ${formatCurrency(b.saving)} (${b.savingPct.toFixed(1)}%) — genuinely good combo!\nCompare yours free at unitlens.vercel.app`;
   } else if (b.verdict === 'ok') {
     out(el, toolCard('tv-neutral', `${b.savingPct.toFixed(1)}% saving`, `${detail}. Fine, if you need everything inside.`));
-    text = `Bundle Check: ${b.savingPct.toFixed(1)}% saving (${formatCurrency(b.saving)}) — borderline deal.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Bundle Check: ${b.savingPct.toFixed(1)}% saving (${formatCurrency(b.saving)}) — borderline deal.\nCompare yours free at unitlens.vercel.app`;
   } else {
     out(el, toolCard('tv-bad', 'Trap', `${detail}. The combo barely discounts — it exists to move stock, not help you.`));
-    text = `Bundle Check: Trap! Only ${b.savingPct.toFixed(1)}% saving (${formatCurrency(b.saving)}) — barely discounts.\nCompare yours free at lootlens.antideploy.com`;
+    text = `Bundle Check: Trap! Only ${b.savingPct.toFixed(1)}% saving (${formatCurrency(b.saving)}) — barely discounts.\nCompare yours free at unitlens.vercel.app`;
   }
   showShare('shareBundle', text);
 });
@@ -757,7 +757,7 @@ const guides = {
           <li>Enter <strong>40</strong> as the claimed discount.</li>
         </ol>
         <div class="guide-sim">
-          <div class="guide-sim-label">LootLens tells you:</div>
+          <div class="guide-sim-label">UnitLens tells you:</div>
           <div class="guide-sim-box guide-sim-result">
             <span>Real discount: <strong>40.0%</strong></span>
             <span class="guide-verdict guide-good">Honest tag — the math checks out.</span>
@@ -781,7 +781,7 @@ const guides = {
           <li>Enter <strong>35</strong> as the claimed discount.</li>
         </ol>
         <div class="guide-sim">
-          <div class="guide-sim-label">LootLens tells you:</div>
+          <div class="guide-sim-label">UnitLens tells you:</div>
           <div class="guide-sim-box guide-sim-result">
             <span>Real discount: <strong>24.0%</strong></span>
             <span class="guide-verdict guide-bad">Inflated by 11 points — the tag is lying.</span>
@@ -822,7 +822,7 @@ const guides = {
           <li>Enter <strong>25</strong> in the box.</li>
         </ol>
         <div class="guide-sim">
-          <div class="guide-sim-label">LootLens tells you:</div>
+          <div class="guide-sim-label">UnitLens tells you:</div>
           <div class="guide-sim-box guide-sim-result">
             <span>Real discount: <strong>20.0%</strong></span>
             <span class="guide-verdict guide-warn">Not 25% off — only 20% off.</span>
@@ -890,7 +890,7 @@ const guides = {
           <li>Both units: <strong>g</strong></li>
         </ol>
         <div class="guide-sim">
-          <div class="guide-sim-label">LootLens tells you:</div>
+          <div class="guide-sim-label">UnitLens tells you:</div>
           <div class="guide-sim-box guide-sim-result">
             <span>Old PPU: $0.010/g → New PPU: $0.012/g</span>
             <span class="guide-verdict guide-bad">Hidden hike: +17.6% — you're paying 18% more per gram.</span>
@@ -931,7 +931,7 @@ const guides = {
           <li>Enter <strong>5.99, 4.50</strong> as the individual prices.</li>
         </ol>
         <div class="guide-sim">
-          <div class="guide-sim-label">LootLens tells you:</div>
+          <div class="guide-sim-label">UnitLens tells you:</div>
           <div class="guide-sim-box guide-sim-result">
             <span>Individual total: $10.49, Combo: $9.99</span>
             <span class="guide-verdict guide-warn">Saves $0.50 (4.8%) — borderline, not the $5 they claimed.</span>
@@ -1006,7 +1006,7 @@ function boot() {
   // Currency flow: only an explicitly saved choice skips the prompt.
   // getCurrency() has a built-in default, so it cannot answer this.
   let savedCurrency = null;
-  try { savedCurrency = localStorage.getItem('lootlens:currency'); } catch {}
+  try { savedCurrency = localStorage.getItem('unitlens:currency'); } catch {}
   const prompt = $('#currencyPrompt');
   const introCard = $('#introCard');
   const changeBtn = $('#changeCurrencyBtn');
@@ -1065,7 +1065,7 @@ function boot() {
     buzz();
     setCurrency(code);
     savedCurrency = code;
-    try { localStorage.setItem('lootlens:currency', code); } catch {}
+    try { localStorage.setItem('unitlens:currency', code); } catch {}
     closeDropdown();
     showIntro();
     refresh();
@@ -1098,7 +1098,7 @@ function boot() {
   }
 
   // New here? onboarding — show once per user
-  const onboardingKey = 'lootlens:onboarding_seen';
+  const onboardingKey = 'unitlens:onboarding_seen';
   const onboardingOverlay = $('#onboardingOverlay');
   const onboardingGuide = $('#onboardingGuide');
   const onboardingDismiss = $('#onboardingDismiss');
@@ -1108,7 +1108,7 @@ function boot() {
     const started = Date.now();
     const timer = setInterval(() => {
       let privacyOk = false;
-      try { privacyOk = localStorage.getItem('lootlens_privacy_accepted') === '1'; } catch {}
+      try { privacyOk = localStorage.getItem('unitlens_privacy_accepted') === '1'; } catch {}
       if (privacyOk) {
         clearInterval(timer);
         onboardingOverlay.classList.add('show');

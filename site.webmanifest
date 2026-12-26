@@ -1,6 +1,6 @@
 {
-  "name": "LootLens — Marketing Gimmick Buster",
-  "short_name": "LootLens",
+  "name": "UnitLens: Marketing Gimmick Buster",
+  "short_name": "UnitLens",
   "description": "Compare price per gram/ml across packs, expose fake discounts, decoy pricing and shrinkflation. Free, no login, works offline.",
   "id": "/",
   "start_url": "/",

@@ -1,4 +1,4 @@
-# LootLens — Project Context
+# UnitLens — Project Context
 
 > See through the gimmicks. Pay the right price.
 
@@ -6,7 +6,7 @@ A mobile-first PWA that busts retail marketing gimmicks (decoy pricing, shrinkfl
 fake discounts, combo traps, flat-multiplier packs) and tells shoppers — in seconds — which
 pack actually gives them the best price per unit. Zero-dependency vanilla JS, no build step.
 Global audience with multi-currency support (52 currencies with searchable dropdown).
-Live on Vercel (project `lootlens`, https://lootlens-two.vercel.app) — a tool home page (multi-pack compare by
+Live on Vercel (project `unitlens`, https://lootlens-two.vercel.app) — a tool home page (multi-pack compare by
 default) plus an SEO blog of short money-saving guides that funnel readers to the tool.
 
 ---
@@ -78,7 +78,7 @@ step.** Rationale:
 | WAAPI (`element.animate`) + CSS transitions | Buttery, interruptible animations without a library; View Transitions-style tab fades. |
 
 ```
-LootLens/
+UnitLens/
 ├── index.html              # semantic shell: hero, scan tools, compare, learn, FAQ, JSON-LD
 ├── terms.html              # terms of service (EU-oriented, indexable)
 ├── privacy.html            # privacy policy (indexable, WebPage schema)
@@ -190,10 +190,10 @@ isCharmEnding(price)
 ## 8. Dev Server & Deployment
 
 - **Dev server:** `npm run dev` — user runs from VS Code, never from agent.
-- **Deployment (current):** Vercel project `lootlens` in team `anshul-rajpals-projects`
+- **Deployment (current):** Vercel project `unitlens` in team `anshul-rajpals-projects`
   (created via Vercel MCP + CLI). Live production URL: `https://lootlens-two.vercel.app`
   (bare `lootlens.vercel.app` was already taken by someone else). GitHub auto-deploy is
-  NOT connected yet — Vercel's GitHub app can't see `UnfilteredAnshul/LootLens`
+  NOT connected yet — Vercel's GitHub app can't see `UnfilteredAnshul/UnitLens`
   (`repo_not_found` via MCP and CLI), so deploys are manual from the repo folder:
   `npx vercel build --yes --environment production` then `npx vercel deploy --prebuilt --prod`
   (or plain `npx vercel deploy --prod` for a remote build). Static serving only.
@@ -313,7 +313,7 @@ setInterval(function(){
 
 ### Privacy Consent
 - Bottom sheet overlay (full-screen backdrop, popup slides from bottom)
-- Stores `lootlens_privacy_accepted` in localStorage
+- Stores `unitlens_privacy_accepted` in localStorage
 - Must accept before ads load or site is usable
 
 ### Adblocker Detection

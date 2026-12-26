@@ -1,6 +1,6 @@
-Add-Type -AssemblyName System.Drawing
+﻿Add-Type -AssemblyName System.Drawing
 
-$root = "E:\Projects\LootLens\assets\icons"
+$root = Join-Path $PSScriptRoot "..\assets\icons"
 
 function New-Icon {
   param([int]$Size, [string]$File, [int]$Pad = 0)
@@ -8,7 +8,7 @@ function New-Icon {
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
   $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-  $g.Clear([System.Drawing.Color]::FromArgb(12, 10, 9))
+  $g.Clear([System.Drawing.Color]::FromArgb(9, 9, 11))
 
   $inner = $Size - ($Pad * 2)
   $rect = New-Object System.Drawing.Rectangle($Pad, $Pad, $inner, $inner)
@@ -22,7 +22,7 @@ function New-Icon {
   $path.AddArc($rect.X, $rect.Bottom - $d, $d, $d, 90, 90)
   $path.CloseFigure()
 
-  $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(41, 37, 36))
+  $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(17, 17, 20))
   $g.FillPath($brush, $path)
 
   $penW = [Math]::Max(3.0, $Size * 0.055)
@@ -62,26 +62,26 @@ $og = New-Object System.Drawing.Bitmap($w, $h)
 $g = [System.Drawing.Graphics]::FromImage($og)
 $g.SmoothingMode = 'AntiAlias'
 $g.TextRenderingHint = 'AntiAliasGridFit'
-$g.Clear([System.Drawing.Color]::FromArgb(12, 10, 9))
+$g.Clear([System.Drawing.Color]::FromArgb(9, 9, 11))
 
-# subtle warm accent strip
+# teal accent strip
 $bar = New-Object System.Drawing.Rectangle(80, 130, 4, 280)
-$brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(217, 119, 6))
+$brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(6, 182, 212))
 $g.FillRectangle($brush, $bar)
 
 $fHead = New-Object System.Drawing.Font('Segoe UI', 88, [System.Drawing.FontStyle]::Bold)
 $fSub = New-Object System.Drawing.Font('Segoe UI', 34, [System.Drawing.FontStyle]::Regular)
 $fTag = New-Object System.Drawing.Font('Segoe UI', 21, [System.Drawing.FontStyle]::Bold)
 $white = [System.Drawing.Brushes]::White
-$muted = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(168, 162, 158))
-$amber = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(217, 119, 6))
+$muted = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(161, 161, 170))
+$accent = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(6, 182, 212))
 
 $g.DrawString("Stop paying the", $fHead, $white, 104, 128)
-$g.DrawString("gimmick tax.", $fHead, $amber, 104, 240)
+$g.DrawString("gimmick tax.", $fHead, $accent, 104, 240)
 $g.DrawString('50% extra free is really 33% off. Check any offer in seconds.', $fSub, $muted, 104, 366)
-$g.DrawString("LOOTLENS", $fTag, $white, 104, 466)
+$g.DrawString("UnitLens", $fTag, $white, 104, 466)
 $g.DrawString("price per unit  decoy detector  shrinkflation check", $fTag, $muted, 248, 468)
-$g.DrawString("lootlens.app", $fTag, $amber, 104, 508)
+$g.DrawString("unitlens.vercel.app", $fTag, $accent, 104, 508)
 
 $g.Dispose()
 $og.Save("$root\og.png", [System.Drawing.Imaging.ImageFormat]::Png)

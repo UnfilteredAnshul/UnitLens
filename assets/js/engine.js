@@ -1,4 +1,4 @@
-// LootLens engine — pure functions, zero DOM, shared by app + tests.
+// UnitLens engine — pure functions, zero DOM, shared by app + tests.
 
 export const UNIT_ALIASES = {
   g: 'g', gm: 'g', gms: 'g', gr: 'g', gram: 'g', grams: 'g',

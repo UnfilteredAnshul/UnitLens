@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+﻿import { chromium } from 'playwright';
 
 const BASE = 'http://localhost:4173';
 const browser = await chromium.launch();
@@ -23,7 +23,7 @@ async function shot(ctx, name, url, actions) {
   if (actions) await actions(page);
   // Scroll to show calculator in center of viewport
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `E:\\Projects\\LootLens\\screenshots\\${name}.png`, fullPage: false });
+  await page.screenshot({ path: `E:\\Projects\\UnitLens\\screenshots\\${name}.png`, fullPage: false });
   console.log(`Done: ${name}.png`);
   await page.close();
 }

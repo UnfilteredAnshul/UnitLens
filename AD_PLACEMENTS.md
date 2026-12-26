@@ -1,4 +1,4 @@
-# LootLens — Ad Placement Documentation
+# UnitLens — Ad Placement Documentation
 
 > **Last updated:** 2026-09-05
 > **Perfect final ad placement commit:** Run `git log --oneline -1` to get latest hash

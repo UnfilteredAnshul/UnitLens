@@ -1,11 +1,11 @@
-# LootLens — Full Documentation
+# UnitLens — Full Documentation
 
-LootLens is a free, mobile-first Progressive Web App (PWA) that helps shoppers detect retail marketing gimmicks and find the best price per unit. Built with vanilla JavaScript (zero dependencies), it runs entirely in the browser with no server-side processing.
+UnitLens is a free, mobile-first Progressive Web App (PWA) that helps shoppers detect retail marketing gimmicks and find the best price per unit. Built with vanilla JavaScript (zero dependencies), it runs entirely in the browser with no server-side processing.
 
 ## How it works
 
 ### Compare Packs
-Add 2-8 packs of the same product with price, quantity, and unit. LootLens normalizes everything to price per gram/ml/piece and ranks them from best to worst value. It also detects:
+Add 2-8 packs of the same product with price, quantity, and unit. UnitLens normalizes everything to price per gram/ml/piece and ranks them from best to worst value. It also detects:
 - **Decoy pricing** — when a third option exists only to make one pack look like a bargain
 - **Flat multiplier packs** — when every size costs the same per unit (no bulk discount)
 - **Charm pricing** — prices ending in 9 or 99 that exploit left-digit anchoring
@@ -45,15 +45,15 @@ USD, EUR, GBP, INR, JPY, CNY, KRW, BRL, MXN, AUD, CAD, SGD, AED, SAR, ZAR, NGN, 
 - **Hosting:** Antideploy (GitHub Actions auto-deploy on push to master)
 
 ## Pages
-- [https://lootlens.antideploy.com/] — Main comparison tool
-- [https://lootlens.antideploy.com/guide-claim-check.html] — Claim Check step-by-step guide
-- [https://lootlens.antideploy.com/guide-extra-free.html] — Extra Free Check step-by-step guide
-- [https://lootlens.antideploy.com/guide-shrinkflation.html] — Shrinkflation Check step-by-step guide
-- [https://lootlens.antideploy.com/guide-bundle-trap.html] — Bundle Trap Check step-by-step guide
-- [https://lootlens.antideploy.com/privacy.html] — Privacy policy
+- [https://unitlens.vercel.app/] — Main comparison tool
+- [https://unitlens.vercel.app/guide-claim-check.html] — Claim Check step-by-step guide
+- [https://unitlens.vercel.app/guide-extra-free.html] — Extra Free Check step-by-step guide
+- [https://unitlens.vercel.app/guide-shrinkflation.html] — Shrinkflation Check step-by-step guide
+- [https://unitlens.vercel.app/guide-bundle-trap.html] — Bundle Trap Check step-by-step guide
+- [https://unitlens.vercel.app/privacy.html] — Privacy policy
 
 ## Source code
-Open source at https://github.com/UnfilteredAnshul/LootLens
+Open source at https://github.com/UnfilteredAnshul/UnitLens
 
 ## Contact
-Open an issue at https://github.com/UnfilteredAnshul/LootLens/issues
+Open an issue at https://github.com/UnfilteredAnshul/UnitLens/issues
